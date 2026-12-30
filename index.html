@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Po1yana.store: брендовая одежда и обувь, только оригинал</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Balenciaga, Stone Island, Palm Angels, Heron Preston, Giuseppe Zanotti и другие. Только оригинал, реальные фото каждой вещи, цены в гривнах.">
+<meta name="theme-color" content="#d2e2e8">
+<meta property="og:url" content="https://yaroslavsaranca-beep.github.io/po1yana-site/"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Po1yana.store"><meta property="og:description" content="Брендовая одежда и обувь. Только оригинал.">
+<meta property="og:image" content="https://yaroslavsaranca-beep.github.io/po1yana-site/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/c-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://mfkquwcnqodmxcybkrzy.supabase.co" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<section id="stage" aria-label="Витрина">
+ <header>
+  <a id="logo" href="./"><svg class="xmas" viewBox="0 0 58 42" aria-hidden="true"><path d="M8 30C10 12 24 1 39 6c9 3 12 10 12 17-5-5-10-5-12-1l-1 8z" fill="#c8201c"/><path d="M39 6c-6 3-9 9-8 24h7l1-8c2-4 7-4 12 1 0-7-3-14-12-17z" fill="#9d1512" opacity=".55"/><rect x="3" y="27" width="40" height="12" rx="6" fill="#fff"/><circle cx="51" cy="25" r="6" fill="#fff"/></svg>Po1yana.store</a>
+  <div id="timer" role="timer" hidden>Скидки закончатся через <b id="left"></b></div>
+  <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#sizes">Размеры</a><a href="#pay">Оплата</a><a href="#contacts" class="wide">Контакты</a></nav>
+ </header>
+ <div id="show">
+  <canvas id="cv" role="img" aria-label="Вещи на новогодней гирлянде. Листайте стрелками влево и вправо."></canvas>
+  <button id="only" hidden></button>
+  <button class="go" id="prev" aria-label="Предыдущая вещь"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M13 3 6 10l7 7"/></svg></button>
+  <button class="go" id="next" aria-label="Следующая вещь"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m7 3 7 7-7 7"/></svg></button>
+ </div>
+ <div id="info">
+  <div id="t" aria-live="polite"><h1 id="name">Po1yana.store</h1><span id="price" class="price"></span><p id="meta"></p></div>
+  <div class="buy"><button id="photos">Оригинальные фото</button><a id="order" class="solid" target="_blank" rel="noopener">Написать</a><button class="share" id="share" aria-label="Поделиться ссылкой на вещь"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14V2.5M6.8 6.5 11 2.3l4.2 4.2M4 11v7.5h14V11"/></svg></button></div>
+  <div class="nav"><button id="far" aria-pressed="false"><svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M10 0 16 8h-3l5 7h-3l3 4H2l3-4H2l5-7H4zM8.5 19h3v3h-3z"/></svg><span>Вся ёлка</span></button>
+   <div id="rail"><div id="ticks"></div><input id="line" type="range" min="0" step="0.01" value="0" aria-label="Перемотка вещей"></div></div>
+ </div>
+ <noscript>Для витрины нужен JavaScript. Все вещи есть в канале: <a href="https://t.me/po1yana_store">t.me/po1yana_store</a></noscript>
+</section>
+
+<main>
+ <canvas class="strip xmas" aria-hidden="true"></canvas>
+ <section class="wrap" id="catalog"><h2>Каталог</h2><p class="lead" id="ny" hidden></p><div class="chips" id="cats" role="group" aria-label="Тип вещи"></div><div id="grid"></div><button id="more" hidden></button></section>
+ <section class="wrap" id="sizes"><h2>По вашему размеру</h2><p class="lead">Нажмите на размер, и на гирлянде останутся только подходящие вещи.</p><div class="cols"><div><h3>Обувь, EU</h3><div id="shoe"></div></div><div><h3>Одежда</h3><div id="wear"></div></div><div><h3>Джинсы</h3><div id="jeans"></div></div></div></section>
+ <section class="wrap" id="pay"><h2>Оплата</h2><div class="ways">
+  <article><b>100%</b><h3>Полная оплата</h3><p>Перевод на карту, после чего вещь отправляется вам. Для вещей под заказ доступен только этот вариант.</p></article>
+  <article><b id="pre"></b><h3>Предоплата</h3><p>Только для вещей в наличии. Остальное вы оплачиваете при получении наложенным платежом.</p></article>
+  <article><b id="hold"></b><h3>Бронь</h3><p>Вы вносите сумму брони, и мы согласуем срок доплаты. Вещь отправляется после полной оплаты.</p></article></div>
+  <p class="note">Способ и сроки доставки согласуем перед покупкой. Состояние каждой вещи указано по шкале из 10.</p></section>
+ <section class="wrap" id="order-in"><h2>Под заказ</h2><p class="lead">Не нашли нужную вещь? Напишите, что ищете: бренд, модель, размер и бюджет. Подберём и привезём новую или б/у.</p><a class="solid" id="wish" target="_blank" rel="noopener">Описать вещь</a></section>
+ <section class="wrap" id="reviews" hidden><h2>Отзывы</h2><p class="lead" id="rn"></p><div id="rv"></div></section>
+ <section class="wrap" id="contacts"><h2>Контакты</h2><div class="links" id="links"></div>
+  <footer><span>Только оригинал. Все фото вещей сделаны нами.</span><span id="upd"></span></footer></section>
+</main>
+
+<dialog id="dlg" aria-label="Фото вещи">
+ <div class="dh"><p><strong>Реальные фото этой вещи</strong><span id="cnt"></span></p><button id="shut" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+ <div class="pv"><div id="ph" tabindex="0" aria-label="Листайте фото"></div><button class="go" id="pp" aria-label="Предыдущее фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M13 3 6 10l7 7"/></svg></button><button class="go" id="pn" aria-label="Следующее фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m7 3 7 7-7 7"/></svg></button></div>
+ <div class="df"><p><strong id="dn"></strong><span id="ds"></span></p><span class="price" id="dp"></span><a class="solid" id="dorder" target="_blank" rel="noopener">Написать</a></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="online.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body></html>
