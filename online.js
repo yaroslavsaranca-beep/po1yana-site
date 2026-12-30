@@ -31,6 +31,7 @@ const Магазин = (() => {
       if (!rows) try { rows = JSON.parse(localStorage.getItem('вещи')); } catch { }
       let L; try { L = rows && merge(rows); } catch { } return L?.length ? { список: L.map(final), связь: true } : { список: ТОВАРЫ.map(final), связь: false };
     },
-    отзывы: () => get('reviews?select=post_id,text,posted_at&hidden=eq.false&order=posted_at.desc'),
+    ссылка: link,
+    отзывы: () => get('reviews?select=post_id,text,posted_at,photos&hidden=eq.false&order=posted_at.desc'),
   };
 })();

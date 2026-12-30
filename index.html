@@ -15,7 +15,7 @@
 <section id="stage" aria-label="Витрина">
  <header>
   <a id="logo" href="./"><svg class="xmas" viewBox="0 0 58 42" aria-hidden="true"><path d="M8 30C10 12 24 1 39 6c9 3 12 10 12 17-5-5-10-5-12-1l-1 8z" fill="#c8201c"/><path d="M39 6c-6 3-9 9-8 24h7l1-8c2-4 7-4 12 1 0-7-3-14-12-17z" fill="#9d1512" opacity=".55"/><rect x="3" y="27" width="40" height="12" rx="6" fill="#fff"/><circle cx="51" cy="25" r="6" fill="#fff"/></svg>Po1yana.store</a>
-  <div id="timer" role="timer" hidden>Скидки закончатся через <b id="left"></b></div>
+  <a id="timer" href="#catalog" hidden>Скидки закончатся через <b id="left" role="timer"></b></a>
   <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#sizes">Размеры</a><a href="#pay">Оплата</a><a href="#contacts" class="wide">Контакты</a></nav>
  </header>
  <div id="show">
@@ -49,7 +49,7 @@
 </main>
 
 <dialog id="dlg" aria-label="Фото вещи">
- <div class="dh"><p><strong>Реальные фото этой вещи</strong><span id="cnt"></span></p><button id="shut" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+ <div class="dh"><p><strong>Реальные фото</strong><span id="cnt"></span></p><button id="label" hidden></button><button id="shut" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
  <div class="pv"><div id="ph" tabindex="0" aria-label="Листайте фото"></div><button class="go" id="pp" aria-label="Предыдущее фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M13 3 6 10l7 7"/></svg></button><button class="go" id="pn" aria-label="Следующее фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m7 3 7 7-7 7"/></svg></button></div>
  <div class="df"><p><strong id="dn"></strong><span id="ds"></span></p><span class="price" id="dp"></span><a class="solid" id="dorder" target="_blank" rel="noopener">Написать</a></div>
 </dialog>
