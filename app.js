@@ -35,7 +35,8 @@ function change(x, tree) {
   $('price').innerHTML = price(x) + (x.было ? `<small>−${off(x)}%${x.скидка ? ' до ' + till : ''}</small>` : ''); $('photos').textContent = x.фото > 1 ? 'Все фото: ' + x.фото : 'Открыть фото'; $('bid').hidden = !lowest(x); $('order').href = ask(x);
   $('meta').innerHTML = tree ? `${xmas ? 'На ёлке' : 'Сейчас'} ${plural(list.length, 'вещь', 'вещи', 'вещей')}. Нажмите на любую.` : (tag(x) ? `<span class="tag">${tag(x)}</span> ` : '') + `${esc(size(x))}. ${x.состояние ? `Состояние ${esc(x.состояние)}.` : ''}`;
   if (ready && !Сцена.calm) $('t').animate([{ opacity: .15, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  if (ready) { clearTimeout(change.t); change.t = setTimeout(() => history.replaceState(0, '', tree ? location.pathname : '#' + x.id), 400); }
+  // номер вещи в адресе живёт, только пока человек смотрит вещь, на которую пришёл по ссылке: обновил страницу, снова ёлка
+  if (ready && location.hash && (tree || location.hash !== '#v' + x.id)) { clearTimeout(change.t); change.t = setTimeout(() => history.replaceState(0, '', location.pathname), 400); }
 }
 const ticks = () => $('ticks').innerHTML = list.map((x, i) => i && x.тип !== list[i - 1].тип ? `<i style="left:calc(15px + (100% - 30px)*${(i - .5) / Math.max(1, list.length - 1)})"></i>` : '').join('');
 function filter(name, L) {
@@ -140,13 +141,13 @@ $('bid').onclick = () => bid(now); $('oshut').onclick = () => offer.close(); off
 /* ---------- поделиться ---------- */
 const toast = t => { const q = $('toast'); q.textContent = t; q.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => q.classList.remove('on'), 2400); };
 $('share').onclick = async () => {
-  const url = location.href.split('#')[0] + '#' + now.id, text = Язык.t(`${now.имя}, ${low(now)}, ${uah(now.цена)}`);
+  const url = location.href.split('#')[0] + '#v' + now.id, text = Язык.t(`${now.имя}, ${low(now)}, ${uah(now.цена)}`);
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: now.имя, text, url }); } catch { } return; }
   try { await navigator.clipboard.writeText(url); toast('Ссылка на вещь скопирована'); } catch { toast(url); }
 };
 
 /* ---------- старт ---------- */
-const byHash = () => ALL.findIndex(x => '#' + x.id === location.hash);
+const byHash = () => ALL.findIndex(x => '#v' + x.id === location.hash);
 addEventListener('hashchange', () => { const i = byHash(); if (i >= 0) show(ALL[i]); });
 const strips = () => { if (xmas) document.querySelectorAll('.strip').forEach(Сцена.strip); };
 const fonts = Promise.all([document.fonts.load('900 100px Cond', 'ABC'), document.fonts.load('900 100px Cond', 'АБВ')]).catch(() => { });
