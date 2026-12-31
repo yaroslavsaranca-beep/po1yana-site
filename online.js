@@ -17,7 +17,7 @@ const Магазин = (() => {
   const status = (x, b) => { x.цена = b.price; x.было = b.old_price; x.акция = b.sale_price; x.в_пути = b.status === 'transit'; x.под_заказ = b.status === 'order'; return x; };
   // новогодняя цена действует по день «скидки_до» включительно, потом сама возвращается обычная
   const sale = new Date().toLocaleDateString('sv') <= (НАСТРОЙКИ.скидки_до || '');
-  const final = x => { const y = { ...x, скидка: sale && x.акция > 0 && x.акция < x.цена }; if (x.старая) x.было = y.было = x.старая; if (y.скидка) { y.было = Math.max(x.было || 0, x.цена); y.цена = x.акция; } if (!(y.было > y.цена)) y.было = 0; return y; };
+  const final = x => { const y = { ...x, обычная: x.цена, скидка: sale && x.акция > 0 && x.акция < x.цена }; if (x.старая) x.было = y.было = x.старая; if (y.скидка) { y.было = Math.max(x.было || 0, x.цена); y.цена = x.акция; } if (!(y.было > y.цена)) y.было = 0; return y; };
   const made = b => { const t = type(b), s = latin(b.size); return { id: b.post_id, имя: [b.brand, b.model].filter(Boolean).join(' '), бренд: String(b.brand).toUpperCase().replace(/-/g, ' '), тип: t, размер: s, подбор: /^os$/i.test(s) ? [] : sizes(s, t), состояние: cond(b.cond), фото: b.photos.length, ссылки: b.photos.map(link), дата: b.created_at.slice(0, 10) }; };
   const merge = rows => {
     const live = rows.filter(b => b.status !== 'sold' && b.post_id && b.price > 0 && b.photos?.length), mine = new Map(ТОВАРЫ.map(x => [x.id, x])), at = new Map(live.map(b => [b.post_id, b]));
@@ -31,7 +31,7 @@ const Магазин = (() => {
       if (!rows) try { rows = JSON.parse(localStorage.getItem('вещи')); } catch { }
       let L; try { L = rows && merge(rows); } catch { } return L?.length ? { список: L.map(final), связь: true } : { список: ТОВАРЫ.map(final), связь: false };
     },
-    ссылка: link,
+    распродажа: sale, ссылка: link,
     отзывы: () => get('reviews?select=post_id,text,posted_at,photos&hidden=eq.false&order=posted_at.desc'),
   };
 })();
