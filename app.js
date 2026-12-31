@@ -35,7 +35,7 @@ function change(x, tree) {
   $('price').innerHTML = price(x) + (x.было ? `<small>−${off(x)}%${x.скидка ? ' до ' + till : ''}</small>` : ''); $('photos').textContent = x.фото > 1 ? 'Все фото: ' + x.фото : 'Открыть фото'; $('bid').hidden = !lowest(x); $('order').href = ask(x);
   $('meta').innerHTML = tree ? `${xmas ? 'На ёлке' : 'Сейчас'} ${plural(list.length, 'вещь', 'вещи', 'вещей')}. Нажмите на любую.` : (tag(x) ? `<span class="tag">${tag(x)}</span> ` : '') + `${esc(size(x))}. ${x.состояние ? `Состояние ${esc(x.состояние)}.` : ''}`;
   if (ready && !Сцена.calm) $('t').animate([{ opacity: .15, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  if (ready) { clearTimeout(change.t); change.t = setTimeout(() => history.replaceState(0, '', '#' + x.id), 400); }
+  if (ready) { clearTimeout(change.t); change.t = setTimeout(() => history.replaceState(0, '', tree ? location.pathname : '#' + x.id), 400); }
 }
 const ticks = () => $('ticks').innerHTML = list.map((x, i) => i && x.тип !== list[i - 1].тип ? `<i style="left:calc(15px + (100% - 30px)*${(i - .5) / Math.max(1, list.length - 1)})"></i>` : '').join('');
 function filter(name, L) {
@@ -151,6 +151,7 @@ addEventListener('hashchange', () => { const i = byHash(); if (i >= 0) show(ALL[
 const strips = () => { if (xmas) document.querySelectorAll('.strip').forEach(Сцена.strip); };
 const fonts = Promise.all([document.fonts.load('900 100px Cond', 'ABC'), document.fonts.load('900 100px Cond', 'АБВ')]).catch(() => { });
 Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(() => {
-  ticks(); Сцена.старт(ALL, xmas, change, photos, Math.max(0, byHash())); requestAnimationFrame(() => ready = true); strips(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; strips(); } });
+  ticks(); Сцена.старт(ALL, xmas, change, photos, byHash()); // без ссылки на вещь сайт открывается с ёлки
+  requestAnimationFrame(() => ready = true); strips(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; strips(); } });
 });
 })();

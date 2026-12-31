@@ -265,7 +265,7 @@ function fit(force) {
   const m = (H - hh) * .035; if (phone) { ph = Math.min((H - hh) * .7, W * .66 / .729); ay = H - ph - m - 12; } else { ph = (H - hh) * .82; ay = H - ph - m - 14; } pw = ph * .729;
   words.clear(); jobs.clear(); fir = growing = null; plant(); for (const q of pics.values()) q.big = null; dirty = true; cur = -1; label(); warm();
 }
-let filling = false; async function all() { if (filling) return; filling = true; for (let i = 0; i < N; i++) { await load(i); if (held || pv) await new Promise(r => setTimeout(r, 60)); } filling = false; }
+let filling = false; async function all() { if (filling) return; filling = true; let i = 0; const next = async () => { while (i < N) { await load(i++); if (held || pv) await new Promise(r => setTimeout(r, 60)); } }; await Promise.all([next(), next(), next(), next()]); filling = false; }
 
 /* отрезок еловой гирлянды для разделов ниже */
 function strip(g) { const w = g.clientWidth, h = g.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w) return; g.width = w * r; g.height = h * r; const x = g.getContext('2d'); x.scale(r, r); const n = Math.max(2, Math.round(w / 420)), y = s => h * .3 + Math.sin(s * n * Math.PI % Math.PI) * h * .28, s0 = w / Math.round(w / 20); for (let X = 0, k = 0; X <= w; X += s0, k++) { const a = Math.atan2(y((X + 2) / w) - y((X - 2) / w), 4); x.save(); x.translate(X, y(clamp(X / w, .001, .999))); x.rotate(clamp(a, -.5, .5)); x.drawImage(clump(k % 5), -33, -29, 66, 58); x.restore(); } for (let X = 24, k = 0; X < w; X += 52, k++) { const Y = y(X / w), col = BULBS[k % 4]; x.globalAlpha = .8; x.drawImage(glow(col), X - 30, Y - 20, 60, 60); x.globalAlpha = 1; x.drawImage(bulb(col), X - 6, Y, 12, 17); } }
@@ -273,11 +273,11 @@ function strip(g) { const w = g.clientWidth, h = g.clientHeight, r = Math.min(2,
 return {
   calm, strip, get номер() { return cur; }, get состояние() { return { pos, z, quality, R, N }; },
   старт(list, праздник, смена, фото, first) {
-    xmas = праздник; onChange = смена; onPhotos = фото; this.показать(list, first); if (!calm) sv[tp] = 1.6;
+    xmas = праздник; onChange = смена; onPhotos = фото; this.показать(list, Math.max(0, first), first < 0); if (first < 0) all(); if (!calm) sv[tp] = 1.6;
     const ro = new ResizeObserver(() => fit()); ro.observe($('show')); const io = new IntersectionObserver(e => { shown = e[0].isIntersecting; dirty = true; }); io.observe($('stage'));
     requestAnimationFrame(frame); setTimeout(all, 1500);
   },
-  показать(list, i = 0) { D = list; N = D.length; swing = new Float32Array(N); sv = new Float32Array(N); line.max = N - 1; tp = pos = clamp(i, 0, N - 1); pv = zv = z = tz = 0; go(tp); fit(true); },
+  показать(list, i = 0, tree = false) { D = list; N = D.length; swing = new Float32Array(N); sv = new Float32Array(N); line.max = N - 1; tp = pos = clamp(i, 0, N - 1); pv = zv = 0; z = tz = tree ? 1 : 0; go(tp); fit(true); },
   к(i) { toTree(false); pos = clamp(pos, i - 3, i + 3); go(i); }, все: all,
 };
 })();
